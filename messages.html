@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>رسائلنا النيون 💌</title>
+    <style>
+        body { background: radial-gradient(circle, #1a062e 0%, #000000 100%); min-height: 100vh; text-align: center; color: white; font-family: 'Cairo', sans-serif; overflow: hidden; margin: 0; }
+        h1 { margin-top: 30px; text-shadow: 0 0 20px #fff; }
+
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 500px; margin: 40px auto; }
+
+        /* حاوية المربع للـ Flip */
+        .flip-card { background-color: transparent; width: 150px; height: 150px; perspective: 1000px; cursor: pointer; margin: auto; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card.active .flip-card-inner { transform: rotateY(180deg); }
+
+        .front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 2px solid #ff007f; box-shadow: 0 0 15px #ff007f; background: rgba(0,0,0,0.6); }
+        .back { transform: rotateY(180deg); color: #00ffff; font-size: 0.9rem; padding: 10px; text-shadow: 0 0 10px #00ffff; }
+
+        /* غبار النيون المكثف */
+        .dust { position: absolute; bottom: 0; pointer-events: none; width: 6px; height: 6px; border-radius: 50%; background: #ff00ff; box-shadow: 0 0 20px #ff00ff; animation: rise 4s linear infinite; opacity: 0.7; }
+        @keyframes rise { 0% { transform: translateY(0); } 100% { transform: translateY(-100vh); opacity: 0; } }
+
+        .back-btn { display: inline-block; margin-top: 50px; padding: 15px 40px; background: #ff007f; color: white; text-decoration: none; border-radius: 50px; box-shadow: 0 0 20px #ff007f; }
+    </style>
+</head>
+<body>
+
+    <h1>رسائلنا النيون 💌</h1>
+
+    <div class="grid">
+        <div class="flip-card" onclick="this.classList.toggle('active')"><div class="flip-card-inner"><div class="front">رسالة 1</div><div class="back">أنتِ أجمل شيء في حياتي ❤️</div></div></div>
+        <div class="flip-card" onclick="this.classList.toggle('active')"><div class="flip-card-inner"><div class="front">رسالة 2</div><div class="back">وجودك معايا هو أعظم هدية 🌹</div></div></div>
+        <div class="flip-card" onclick="this.classList.toggle('active')"><div class="flip-card-inner"><div class="front">رسالة 3</div><div class="back">مستحيل أتخيل يومي من غيرك ✨</div></div></div>
+        <div class="flip-card" onclick="this.classList.toggle('active')"><div class="flip-card-inner"><div class="front">رسالة 4</div><div class="back">بحبك جداً يا كل دنيتي 💖</div></div></div>
+    </div>
+
+    <a href="home.html" class="back-btn">الرجوع للرئيسية 🏠</a>
+
+    <script>
+        // زيادة كثافة الغبار (توليد 3 جزيئات كل 50 مللي ثانية)
+        function createDust() {
+            for(let i=0; i<3; i++) {
+                const d = document.createElement('div');
+                d.className = 'dust';
+                d.style.left = Math.random() * 100 + 'vw';
+                d.style.backgroundColor = Math.random() > 0.5 ? '#ff00ff' : '#00ffff';
+                d.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                document.body.appendChild(d);
+                setTimeout(() => d.remove(), 4000);
+            }
+        }
+        setInterval(createDust, 50); 
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أجمل مفاجأة لمريم ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="%23ff1493" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* تنسيق القلوب والكلمات النازلة بغزارة في الخلفية */
+        .falling-item {
+            position: absolute;
+            top: -40px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* الكارت الزجاجي الفخم */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            max-width: 480px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            font-weight: 900;
+        }
+
+        .btn {
+            display: block;
+            background: linear-gradient(135deg, #ff477e, #ff758c);
+            color: white;
+            padding: 16px;
+            margin: 18px 0;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.5);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 71, 126, 0.8);
+            background: linear-gradient(135deg, #ff1f60, #ff477e);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>عالم مريم الجميل ✨</h1>
+        <a href="gallery.html" class="btn">🖼️ صور الذكريات الفخمة</a>
+        <a href="messages.html" class="btn">💌 رسائل من القلب</a>
+    </div>
+
+    <script>
+        // مصفوفة العناصر اللي بتنزل في الخلفية (قلوب بأشكال وأحجام + جملة الحب)
+        const symbols = ['❤️', '💖', '💗', '💓', '✨', 'I Love You Mariam'];
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            
+            // اختيار عنصر عشوائي من القلوب أو الجملة
+            const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+            item.innerHTML = randomSymbol;
+
+            // لو العنصر هو الجملة، نخليه يشبه التصميم المضيء
+            if (randomSymbol === 'I Love You Mariam') {
+                item.style.color = '#ff6b8b';
+                item.style.fontSize = '18px';
+                item.style.fontWeight = 'bold';
+                item.style.textShadow = '0 0 10px rgba(255, 107, 139, 0.8)';
+            } else {
+                item.style.fontSize = (Math.random() * 18 + 15) + 'px'; // أحجام متنوعة للقلوب
+            }
+
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 2.5 + 2) + 's'; // سرعة انسيابية وسريعة شوية
+            document.body.appendChild(item);
+
+            // مسح العنصر لما يخلص نزول عشان الجهاز ما يهنجش
+            setTimeout(() => {
+                item.remove();
+            }, 5000);
+        }
+
+        // تكثيف العناصر لتنزل بسرعة وبكميات كبيرة جداً (كل 80 جزء من الثانية)
+        setInterval(createFallingItem, 80);
+
+        // تفجير قلوب مبهر عند الضغط بالماوس
+        window.addEventListener('click', function(e) {
+            for (let i = 0; i < 12; i++) {
+                const burst = document.createElement('div');
+                burst.innerHTML = '💖';
+                burst.style.position = 'absolute';
+                burst.style.left = e.clientX + 'px';
+                burst.style.top = e.clientY + 'px';
+                burst.style.fontSize = (Math.random() * 10 + 18) + 'px';
+                burst.style.pointerEvents = 'none';
+                burst.style.zIndex = '9999';
+                document.body.appendChild(burst);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 30;
+                const targetX = Math.cos(angle) * distance;
+                const targetY = Math.sin(angle) * distance;
+
+                burst.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${targetX}px, ${targetY}px) scale(1.6)`, opacity: 0 }
+                ], {
+                    duration: 900,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => {
+                    burst.remove();
+                }, 900);
+            }
+        });
+    </script>
+
+</body>
+</html>

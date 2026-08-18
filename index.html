@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مفاجأة لمريم ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="%23ff1493" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle, #2b0c2e 0%, #080112 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية الخلفية المتحركة */
+        .bg-fx {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* قلوب نازلة ومضيئة بغزارة في الخلفية */
+        .falling-heart {
+            position: absolute;
+            top: -40px;
+            color: #ff65a3;
+            font-size: 24px;
+            user-select: none;
+            animation: fallAndGlow linear infinite;
+            text-shadow: 0 0 12px #ff1493, 0 0 25px #ff758c;
+        }
+
+        @keyframes fallAndGlow {
+            0% {
+                transform: translateY(-50px) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* الكارد الزجاجي في المنتصف */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .gift-box {
+            font-size: 5rem;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            transition: 0.3s;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+        }
+
+        .gift-box:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #ff758c;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(255, 117, 140, 0.9);
+            animation: fadeIn 1s ease-in-out;
+            font-weight: 900;
+        }
+
+        .password-box {
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff477e, #ff758c);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.6);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ff1f60, #ff477e);
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية الحية (قلوب نازلة ومضيئة) -->
+    <div class="bg-fx" id="fx-container"></div>
+
+    <div class="card">
+        <!-- بوكس الهدية -->
+        <div id="gift-section">
+            <p style="margin-bottom: 15px; font-size: 1.2rem; text-shadow: 0 0 10px rgba(255,255,255,0.6);">اضغطي على الهدية لفتح المفاجأة 🎁</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+        </div>
+
+        <!-- ظهور اسم مريم والباسورد -->
+        <div id="password-section" class="hidden">
+            <h2 id="name-title">Mariam ❤️</h2>
+            <p style="margin-bottom: 15px; font-size: 1rem;">أدخلي كلمة المرور للدخول لعالمك:</p>
+            <div class="password-box">
+                <input type="password" id="pass-input" placeholder="اكتبي كلمة المرور هنا...">
+                <br>
+                <button class="btn" onclick="checkPassword()">دخول ✨</button>
+                <p id="error" class="error-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('fx-container');
+        const symbols = ['❤️', '💖', '💗', '💓', '✨', 'I Love You Mariam'];
+
+        // إنشاء قلوب وكلمات ضوئية نازلة بغزارة في الخلفية
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-heart');
+            
+            const randomSym = symbols[Math.floor(Math.random() * symbols.length)];
+            item.innerHTML = randomSym;
+
+            if (randomSym === 'I Love You Mariam') {
+                item.style.fontSize = '16px';
+                item.style.color = '#ff8da1';
+                item.style.fontWeight = 'bold';
+            } else {
+                item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            }
+
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 2.5 + 2) + 's'; // سرعة انسيابية
+            container.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 5000);
+        }
+
+        // ضخ عناصر مكثفة كل 100 ملي ثانية
+        setInterval(createFallingItem, 100);
+
+        function openGift() {
+            document.getElementById('gift-section').style.display = 'none';
+            document.getElementById('password-section').classList.remove('hidden');
+        }
+
+        function checkPassword() {
+            const correctPass = "1234"; // تقدري تغيري الباسورد هنا
+            const userPass = document.getElementById('pass-input').value;
+
+            if (userPass === correctPass) {
+                window.location.href = "home.html";
+            } else {
+                document.getElementById('error').innerText = "كلمة المرور غير صحيحة، جربي مرة أخرى! ❤️";
+            }
+        }
+
+        // تفجير قلوب عند الضغط بالماوس
+        window.addEventListener('click', function(e) {
+            for (let i = 0; i < 12; i++) {
+                const burst = document.createElement('div');
+                burst.innerHTML = '💖';
+                burst.style.position = 'absolute';
+                burst.style.left = e.clientX + 'px';
+                burst.style.top = e.clientY + 'px';
+                burst.style.fontSize = '20px';
+                burst.style.pointerEvents = 'none';
+                burst.style.zIndex = '9999';
+                burst.style.textShadow = '0 0 10px #ff1493';
+                document.body.appendChild(burst);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 90 + 20;
+                const targetX = Math.cos(angle) * distance;
+                const targetY = Math.sin(angle) * distance;
+
+                burst.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${targetX}px, ${targetY}px) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: 800,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => burst.remove(), 800);
+            }
+        });
+    </script>
+
+</body>
+</html>

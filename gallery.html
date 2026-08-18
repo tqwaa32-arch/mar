@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ذكرياتنا المشعة ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background: radial-gradient(circle, #1a062e 0%, #000000 100%); min-height: 100vh; text-align: center; color: white; font-family: 'Cairo', sans-serif; overflow-x: hidden; padding-bottom: 50px; }
+        .gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 50px; position: relative; z-index: 2; }
+        
+        /* البرواز المشع (نيون) */
+        .photo-card { 
+            width: 280px; height: 350px; background: rgba(0, 0, 0, 0.4); 
+            border-radius: 25px; padding: 10px; border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f;
+            transition: 0.5s;
+        }
+        .photo-card:hover { transform: scale(1.05); box-shadow: 0 0 60px #ff007f, 0 0 100px #ff007f; }
+        .photo-card img, .photo-card video { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
+        
+        /* إضاءة النيون للقلوب والورد */
+        .floating-item { 
+            position: absolute; pointer-events: none; z-index: 1;
+            text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 45px #00ffff;
+            animation: float 8s linear infinite; opacity: 0.8;
+        }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <h1 class="animate__animated animate__fadeInDown" style="text-shadow: 0 0 20px #fff;">أجمل ذكرياتنا معاً ✨🌹</h1>
+
+    <div class="gallery-grid">
+        <div class="photo-card animate__animated animate__zoomIn"><img src="pic1.jpg"></div>
+        <div class="photo-card animate__animated animate__zoomIn" style="animation-delay: 0.2s;"><img src="pic2.jpg"></div>
+        <div class="photo-card animate__animated animate__zoomIn" style="animation-delay: 0.4s;">
+            <video controls><source src="video1.mp4" type="video/mp4"></video>
+        </div>
+    </div>
+
+    <!-- زر الرجوع (خارج الـ grid عشان يظهر بوضوح) -->
+    <div style="margin-top: 20px; position: relative; z-index: 3;">
+        <a href="home.html" style="display:inline-block; padding:15px 40px; background:linear-gradient(135deg, #ff477e, #ff007f); color:white; text-decoration:none; border-radius:50px; font-weight:bold; box-shadow: 0 0 20px #ff007f; border: 2px solid white;">الرجوع للرئيسية 🏠</a>
+    </div>
+
+    <script>
+        const items = ['❤️', '💖', '✨', '🌹', '🌸', '💐', 'pic1.jpg', 'pic2.jpg']; 
+        function create() {
+            const el = document.createElement('div');
+            el.className = 'floating-item';
+            const random = items[Math.floor(Math.random() * items.length)];
+            if (random.endsWith('.jpg')) {
+                el.innerHTML = `<img src="${random}" style="width:60px; height:60px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 15px #fff;">`;
+            } else {
+                el.innerHTML = random;
+                el.style.fontSize = '30px';
+            }
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 10000);
+        }
+        setInterval(create, 200);
+    </script>
+</body>
+</html>
